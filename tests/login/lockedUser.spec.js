@@ -1,6 +1,7 @@
 import {test,expect} from "@playwright/test";
 import LoginPage from "../../pages/LoginPage";
 import users from "../../data/users.json";
+import LOGIN_MESSAGES from "../../constants/messages";
 
 test("Locked User Login", async({page}) =>{
     const loginPage = new LoginPage(page);
@@ -13,7 +14,7 @@ test("Locked User Login", async({page}) =>{
 
     )
 
-    await loginPage.verifyError("Epic sadface: Sorry, this user has been locked out.");
+    await loginPage.verifyError(LOGIN_MESSAGES.LOCKED_USER);
 
 
 })
