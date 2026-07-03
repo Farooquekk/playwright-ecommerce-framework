@@ -1,3 +1,4 @@
+import {expect} from "@playwright/test";
 class LoginPage{
     constructor(page){
         this.page = page;
@@ -20,6 +21,10 @@ class LoginPage{
 
     async getErrorMessage(){
         return await this.errorMessage.textContent();
+    }
+
+    async verifyError(expectedMessage){
+        await expect(this.errorMessage).toHaveText(expectedMessage);
     }
 }
 
