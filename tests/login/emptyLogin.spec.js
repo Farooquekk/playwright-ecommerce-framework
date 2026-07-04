@@ -1,10 +1,8 @@
-import {test,expect} from "@playwright/test";
-import LoginPage from "../../pages/LoginPage";
+import {test,expect} from "../../fixtures/baseTest";;
 import users from "../../data/users.json";
-import LOGIN_MESSAGES from "../../constants/messages";
+import {LOGIN_MESSAGES} from "../../constants/messages";
 
-test("Empty Login",async({page}) =>{
-  const loginPage = new LoginPage(page);
+test("TC-004 Empty login",async({loginPage,page}) =>{
   await loginPage.open();
   await loginPage.login('','');
   await loginPage.verifyError(LOGIN_MESSAGES.USERNAME_REQUIRED);

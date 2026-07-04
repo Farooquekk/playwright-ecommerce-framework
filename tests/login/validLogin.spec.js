@@ -1,10 +1,8 @@
-import {test,expect} from "@playwright/test";
-import LoginPage from "../../pages/LoginPage";
+import {test,expect} from "../../fixtures/baseTest";
 import users from "../../data/users.json";
 
-test.describe("Valid Login",async ({page}) => {
-    const loginPage = new LoginPage(page);
-
+test("TC-001 Verify valid login",async ({loginPage,page}) => {
+    
     await loginPage.open();
     await loginPage.login(
         users.standardUser.username,
