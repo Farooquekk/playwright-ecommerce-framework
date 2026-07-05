@@ -10,6 +10,8 @@ class InventoryPage{
         this.productPrices = page.locator('.inventory_item_price');
         this.productImages = page.locator('.inventory_item_img img');
         this.addToCartButtons = page.locator('button.btn_inventory');
+        this.cartBadge = page.locator(".shopping_cart_badge");
+        this.cartIcon = page.locator(".shopping_cart_link");
     }
 
     async verifyPageLoaded(){
@@ -39,6 +41,21 @@ class InventoryPage{
 
     async getProductImageCount(){
         return await this.productImages.count();
+    }
+
+
+    async addProductToCart(productName){
+        await this.page.locator(".inventory_item").filter({
+            hasText:productName
+        }).locator("button").click();
+    }
+
+    async getCartBadgeCount(){
+        return Number(await this.cartBadge.innerText());
+    }
+
+    async openCart(){
+        await this.cartIcon.click();
     }
 
 }
