@@ -1,7 +1,10 @@
 import {expect} from "@playwright/test";
-class LoginPage{
+import BasePage from "./BasePage";
+
+class LoginPage extends BasePage{
     constructor(page){
-        this.page = page;
+        super(page);
+        
         this.usernameInput = page.locator('[data-test="username"]');
         this.passwordInput = page.locator('[data-test="password"]');
         this.loginButton = page.locator('[data-test="login-button"]');

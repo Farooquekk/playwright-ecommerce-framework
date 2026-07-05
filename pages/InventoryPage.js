@@ -1,8 +1,10 @@
 import {expect} from "@playwright/test";
-class InventoryPage{
+import BasePage from "./BasePage";
+
+class InventoryPage extends BasePage{
 
     constructor(page){
-        this.page = page;
+        super(page);
 
         this.pageTitle = page.locator('.title');
         this.inventoryItems = page.locator('.inventory_item');
