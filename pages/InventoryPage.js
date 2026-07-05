@@ -5,6 +5,11 @@ class InventoryPage{
         this.page = page;
 
         this.pageTitle = page.locator('.title');
+        this.inventoryItems = page.locator('.inventory_item');
+        this.productNames = page.locator('.inventory_item_name');
+        this.productPrices = page.locator('.inventory_item_price');
+        this.productImages = page.locator('.inventory_item_img img');
+        this.addToCartButtons = page.locator('button.btn_inventory');
     }
 
     async verifyPageLoaded(){
@@ -14,6 +19,26 @@ class InventoryPage{
 
     async getPageTitle(){
         return await this.pageTitle.innerText();
+    }
+
+    async getProductCount(){
+        return await this.inventoryItems.count();
+    }
+
+    async getAllProductNames(){
+        return await this.productNames.allTextContents();
+    }
+
+    async getAllProductPrices(){
+        return await this.productPrices.allTextContents();
+    }
+
+    async getAddToCartButtonCount(){
+        return await this.addToCartButtons.count();
+    }
+
+    async getProductImageCount(){
+        return await this.productImages.count();
     }
 
 }
