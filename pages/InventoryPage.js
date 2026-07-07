@@ -60,6 +60,12 @@ class InventoryPage extends BasePage{
         await this.cartIcon.click();
     }
 
+    async addMultipleProducts(productNames){
+        for(const product of productNames){
+            await this.addProductToCart(product);
+        }
+    }
+
 }
 
 export default InventoryPage;

@@ -1,19 +1,24 @@
 import {test,expect} from "../../fixtures/baseTest";
 import users from "../../data/users.json";
 
-test("TC-012 Add single product to cart",async({loginPage,inventoryPage,cartPage})=>{
+test("TC-015 Verify multiple products can be added",async({loginPage,inventoryPage,cartPage})=>{
     
     await loginPage.open();
     await loginPage.login(users.standardUser.username,users.standardUser.password);
 
-    await inventoryPage.addProductToCart("Sauce Labs Backpack");
+    await inventoryPage.addMultipleProducts([
+        "Sauce Labs Backpack",
+        "Sauce Labs Bike Light"
+    ]);
+
     const badge = await inventoryPage.getCartBadgeCount();
-    expect(badge).toBe(1);
+
+    expect(badge).toBe(2);
 
     await inventoryPage.openCart();
-    const cartItems = await cartPage.getCartItemCount();
-    expect(cartItems).toBe(1);
 
     const products = await cartPage.getProductNames();
+
     expect(products).toContain("Sauce Labs Backpack");
+    expect(products).toContain("Sauce Labs Bike Light");
 })
