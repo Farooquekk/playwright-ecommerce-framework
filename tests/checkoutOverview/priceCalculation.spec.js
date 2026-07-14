@@ -3,7 +3,7 @@ import { test, expect } from "../../fixtures/baseTest";
 import users from "../../data/users.json";
 import customer from "../../data/customer.json";
 
-test("TC-021 Verify order price calculation", async ({
+test("TC-019 Verify order price calculation", async ({
     loginPage,
     inventoryPage,
     cartPage,
