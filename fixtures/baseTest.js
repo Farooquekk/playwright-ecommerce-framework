@@ -3,6 +3,7 @@ import LoginPage from "../pages/LoginPage";
 import InventoryPage from "../pages/InventoryPage";
 import CartPage from "../pages/CartPage";
 import CheckoutPage from "../pages/CheckoutPage";
+import CheckoutOverviewPage from "../pages/CheckoutOverviewPage";
 
 export const test = base.extend({
     loginPage : async ({page},use) =>{
@@ -19,6 +20,10 @@ export const test = base.extend({
 
     checkoutPage: async({page},use) =>{
         await use(new CheckoutPage(page));
+    },
+
+    checkoutOverviewPage: async ({ page }, use) => {
+    await use(new CheckoutOverviewPage(page));
     }
 });
 
